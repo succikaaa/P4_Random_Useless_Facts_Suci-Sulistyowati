@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Random Useless Facts</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="box">
+        <h2>Random Useless Facts</h2>
+        <p id="fact">Klik tombol di bawah buat dapet fakta random...</p>
+        <button id="btn">Get Another Random Fact</button>
+    </div>
+
+    <div class="bg-gray-100 flex-row gap-8 items-center justify-center w-full">
+        <button
+        onclick="tambah()"
+        class="p-2 cursor-pointer hover:bg-gray-500 transition-all duration-300 rounded-xl">+</button>
+        
+        <h1 id="angka" class="font-bold text-3xl">0</h1>
+        
+        <button
+        onclick="kurang()"
+        class="p-2 cursor-pointer hover:bg-gray-500 transition-all duration-300 rounded-xl">-</button>
+    </div>
+
+    <script>
+      const text = [
+        "Grow quietly, you don’t have to prove anything to anyone",
+        "Some days feel heavy, but you’re still here — and that matters",
+        "Let life unfold gently, not everything needs to be rushed",
+        "You’re allowed to start again, as many times as you need",
+        "Soft hearts are strong too, don’t forget that"
+        ];
+
+       const generator = document.getElementById("fact"); 
+       const button = document.getElementById("btn");
+
+       function pencet() {
+        let random = Math.floor(Math.random() * text.length);
+        generator.innerHTML = text[random];
+       }
+
+       let angka = 0;
+       const bilangan = document.getElementById("angka");
+
+       function hasil() {
+        bilangan.textContent = angka;
+       }
+
+       function tambah() {
+        angka++;
+        hasil();
+       }
+
+       function kurang() {
+        angka--;
+        hasil();
+       }
+
+       button.addEventListener("click", pencet);
+    </script>
+
+</body>
+</html>
